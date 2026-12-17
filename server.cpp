@@ -10,6 +10,7 @@
 #include <cmath>
 #include <sstream>
 #include <stdexcept>
+#include <cstdlib>
 
 #include <nlohmann/json.hpp>
 
@@ -1089,7 +1090,11 @@ int main() {
     // MENJALANKAN SERVER
     // =====================================
 
-    const uint16_t port = 3000;
+    const char* portEnvironment = std::getenv("PORT");
+
+    const uint16_t port = (portEnvironment != nullptr)
+        ? static_cast<uint16_t>(std::stoi(portEnvironment))
+        : 3000;
 
     cout << endl;
 
