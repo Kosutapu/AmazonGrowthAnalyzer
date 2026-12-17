@@ -1,0 +1,815 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Amazon Growth Analyzer</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">AG</div>
+
+                <div>
+                    <h2>Amazon Growth</h2>
+                    <span>ANALYZER</span>
+                </div>
+            </div>
+
+            <div class="menu-label">MENU UTAMA</div>
+
+            <nav class="navigation">
+
+                <button class="nav-item active" data-page="dashboard">
+                    <span>◫</span> Dashboard
+                </button>
+
+                <button class="nav-item" data-page="products">
+                    <span>▣</span> Products
+                </button>
+
+                <button class="nav-item" data-page="simulation">
+                    <span>↗</span> Sales Projection
+                </button>
+
+                <button class="nav-item" data-page="algorithms">
+                    <span>⌘</span> Algorithms
+                </button>
+
+                <button class="nav-item" data-page="benchmark">
+                    <span>▥</span> Benchmark Analysis
+                </button>
+
+            </nav>
+
+            <!-- BACKEND STATUS -->
+            <div class="sidebar-bottom">
+
+                <div class="system-status">
+
+                    <span class="status-dot" id="statusDot"></span>
+
+                    <div>
+                        <strong id="backendStatus">
+                            Memeriksa server...
+                        </strong>
+
+                        <small>C++ Backend</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div>
+                    <span class="breadcrumb">Workspace /</span>
+                    <strong id="pageTitle">Dashboard</strong>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="profile-avatar">AG</span>
+                </div>
+
+            </header>
+
+
+            <!-- ================================= -->
+            <!-- DASHBOARD -->
+            <!-- ================================= -->
+
+            <section class="page active" id="dashboard">
+
+                <div class="welcome-section">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            ECOMMERCE ANALYTICS PLATFORM
+                        </span>
+
+                        <h1>Amazon Growth Dashboard</h1>
+
+                        <p>
+                            Analisis popularitas produk dan simulasi
+                            pertumbuhan penjualan menggunakan
+                            Exponential Growth Model.
+                        </p>
+
+                    </div>
+
+                    <div class="welcome-icon">↗</div>
+
+                </div>
+
+
+                <!-- DATASET OVERVIEW -->
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Dataset Overview</h2>
+
+                        <p>
+                            Ringkasan hasil pengolahan
+                            Amazon Products Dataset 2023.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- STATISTICS CARDS -->
+                <div class="stats-grid">
+
+                    <!-- TOTAL PRODUCTS -->
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <span>Total Products</span>
+                            <span class="stat-icon blue">▣</span>
+                        </div>
+
+                        <h2 id="totalProducts">Memuat...</h2>
+
+                        <small>
+                            Seluruh produk dalam dataset
+                        </small>
+
+                    </div>
+
+
+                    <!-- ELIGIBLE PRODUCTS -->
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <span>Eligible Products</span>
+                            <span class="stat-icon purple">✓</span>
+                        </div>
+
+                        <h2 id="eligibleProducts">Memuat...</h2>
+
+                        <small>
+                            Memenuhi kriteria analisis
+                        </small>
+
+                    </div>
+
+
+                    <!-- VIRAL PRODUCTS -->
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <span>Viral Products</span>
+                            <span class="stat-icon green">↗</span>
+                        </div>
+
+                        <h2 id="viralProducts">Memuat...</h2>
+
+                        <small>
+                            Memenuhi ambang popularitas
+                        </small>
+
+                    </div>
+
+
+                    <!-- CATEGORIES -->
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <span>Categories</span>
+                            <span class="stat-icon orange">▦</span>
+                        </div>
+
+                        <h2 id="categoriesCount">Memuat...</h2>
+
+                        <small>
+                            Kategori produk tersedia
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONTENT GRID -->
+                <div class="content-grid">
+
+
+                    <!-- ALGORITHM COMPLEXITY -->
+                    <div class="panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <h3>Algorithm Complexity</h3>
+
+                                <p>
+                                    Perbandingan kompleksitas teoretis.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="complexity-list">
+
+                            <div class="complexity-item">
+
+                                <div>
+                                    <strong>
+                                        Naive Exponentiation
+                                    </strong>
+
+                                    <small>
+                                        Perkalian berulang
+                                    </small>
+                                </div>
+
+                                <span class="complexity-badge naive">
+                                    O(n)
+                                </span>
+
+                            </div>
+
+
+                            <div class="complexity-item">
+
+                                <div>
+                                    <strong>
+                                        Fast Exponentiation
+                                    </strong>
+
+                                    <small>
+                                        Exponentiation by Squaring
+                                    </small>
+                                </div>
+
+                                <span class="complexity-badge fast">
+                                    O(log n)
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MODEL PARAMETERS -->
+                    <div class="panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <h3>Model Parameters</h3>
+
+                                <p>
+                                    Parameter simulasi pertumbuhan.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="parameter-list">
+
+                            <div>
+                                <span>Rating Weight</span>
+
+                                <strong id="ratingWeight">
+                                    Memuat...
+                                </strong>
+                            </div>
+
+
+                            <div>
+                                <span>Review Weight</span>
+
+                                <strong id="reviewWeight">
+                                    Memuat...
+                                </strong>
+                            </div>
+
+
+                            <div>
+                                <span>Minimum Growth</span>
+
+                                <strong id="minGrowth">
+                                    Memuat...
+                                </strong>
+                            </div>
+
+
+                            <div>
+                                <span>Maximum Growth</span>
+
+                                <strong id="maxGrowth">
+                                    Memuat...
+                                </strong>
+                            </div>
+
+
+                            <div>
+                                <span>Viral Threshold</span>
+
+                                <strong id="viralThreshold">
+                                    Memuat...
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MATHEMATICAL MODEL -->
+                <div class="formula-panel">
+
+                    <span class="eyebrow">
+                        MATHEMATICAL MODEL
+                    </span>
+
+                    <h3>Exponential Sales Growth</h3>
+
+                    <div class="formula">
+                        S(t) = S₀ × (1 + r)<sup>t</sup>
+                    </div>
+
+                    <p>
+                        Mengestimasi jumlah pembelian berdasarkan
+                        pembelian awal, tingkat pertumbuhan, dan
+                        jumlah periode proyeksi.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================================= -->
+            <!-- PRODUCTS -->
+            <!-- ================================= -->
+
+            <section class="page" id="products">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">
+                        PRODUCT EXPLORER
+                    </span>
+
+                    <h1>Viral Products</h1>
+
+                    <p>
+                        Jelajahi produk yang memenuhi kriteria
+                        popularitas berdasarkan rating dan ulasan.
+                    </p>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="search-area">
+
+                        <input
+                            type="text"
+                            id="productSearch"
+                            placeholder="Masukkan ASIN atau nama produk..."
+                        >
+
+                        <button
+                            class="primary-button"
+                            id="searchButton"
+                        >
+                            Cari Produk
+                        </button>
+
+                    </div>
+
+
+                    <div id="productResult" class="empty-state">
+
+                        <div class="empty-icon">⌕</div>
+
+                        <h3>Pencarian Produk</h3>
+
+                        <p>
+                            Cari produk berdasarkan ASIN atau nama
+                            produk Amazon.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            
+<!-- ================================= -->
+<!-- SALES PROJECTION -->
+<!-- ================================= -->
+
+<section class="page" id="simulation">
+
+    <div class="page-heading">
+
+        <span class="eyebrow">
+            SALES FORECASTING
+        </span>
+
+        <h1>Sales Growth Projection</h1>
+
+        <p>
+            Simulasikan pertumbuhan pembelian produk viral
+            menggunakan model eksponensial dan empat algoritma.
+        </p>
+
+    </div>
+
+
+    <!-- FORM SIMULASI -->
+    <div class="panel">
+
+        <h3>Simulation Configuration</h3>
+
+        <div class="form-grid">
+
+            <div class="form-group full">
+
+                <label>Product ASIN</label>
+
+                <input
+                    type="text"
+                    id="simulationAsin"
+                    placeholder="Contoh: masukkan ASIN produk viral"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Projection Period (Months)</label>
+
+                <input
+                    type="number"
+                    id="simulationPeriod"
+                    min="0"
+                    max="120"
+                    value="12"
+                >
+
+                <small class="form-hint">
+                    Masukkan periode antara 0 sampai 120 bulan.
+                </small>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Algorithm</label>
+
+                <select id="simulationAlgorithm">
+
+                    <option value="all">
+                        Bandingkan Semua Algoritma
+                    </option>
+
+                    <option value="naive_iteratif">
+                        Naive Iteratif
+                    </option>
+
+                    <option value="naive_rekursif">
+                        Naive Rekursif
+                    </option>
+
+                    <option value="fast_iteratif">
+                        Fast Iteratif
+                    </option>
+
+                    <option value="fast_rekursif">
+                        Fast Rekursif
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="integration-notice"
+            id="simulationNotice"
+        >
+            Perhitungan akan dijalankan oleh backend C++.
+        </div>
+
+
+        <button
+            class="primary-button"
+            id="projectionButton"
+            type="button"
+        >
+            Hitung Proyeksi
+        </button>
+
+    </div>
+
+
+    <!-- HASIL SIMULASI -->
+    <div class="panel">
+
+        <h3>Projection Result</h3>
+
+        <div
+            id="projectionResult"
+            class="empty-state"
+        >
+
+            <div class="empty-icon">↗</div>
+
+            <h3>Belum Ada Hasil Simulasi</h3>
+
+            <p>
+                Masukkan ASIN produk viral dan periode
+                proyeksi untuk memulai simulasi.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+            <!-- ================================= -->
+            <!-- ALGORITHMS -->
+            <!-- ================================= -->
+
+            <section class="page" id="algorithms">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">
+                        ALGORITHM LAB
+                    </span>
+
+                    <h1>Algorithm Comparison</h1>
+
+                    <p>
+                        Empat implementasi algoritma perpangkatan
+                        untuk menyelesaikan masalah yang sama.
+                    </p>
+
+                </div>
+
+
+                <div class="algorithm-grid">
+
+
+                    <!-- NAIVE ITERATIVE -->
+                    <div class="algorithm-card">
+
+                        <span class="algorithm-type">
+                            ITERATIVE
+                        </span>
+
+                        <h3>Naive Exponentiation</h3>
+
+                        <div class="big-complexity">
+                            O(n)
+                        </div>
+
+                        <p>
+                            Menggunakan perulangan untuk melakukan
+                            perkalian basis secara berulang.
+                        </p>
+
+                        <span class="complexity-badge naive">
+                            Linear
+                        </span>
+
+                    </div>
+
+
+                    <!-- NAIVE RECURSIVE -->
+                    <div class="algorithm-card">
+
+                        <span class="algorithm-type">
+                            RECURSIVE
+                        </span>
+
+                        <h3>Naive Exponentiation</h3>
+
+                        <div class="big-complexity">
+                            O(n)
+                        </div>
+
+                        <p>
+                            Menggunakan pemanggilan fungsi secara
+                            rekursif dengan eksponen dikurangi satu.
+                        </p>
+
+                        <span class="complexity-badge naive">
+                            Linear
+                        </span>
+
+                    </div>
+
+
+                    <!-- FAST ITERATIVE -->
+                    <div class="algorithm-card featured">
+
+                        <span class="algorithm-type">
+                            ITERATIVE
+                        </span>
+
+                        <h3>Fast Exponentiation</h3>
+
+                        <div class="big-complexity">
+                            O(log n)
+                        </div>
+
+                        <p>
+                            Menggunakan Exponentiation by Squaring
+                            dengan perulangan.
+                        </p>
+
+                        <span class="complexity-badge fast">
+                            Logarithmic
+                        </span>
+
+                    </div>
+
+
+                    <!-- FAST RECURSIVE -->
+                    <div class="algorithm-card featured">
+
+                        <span class="algorithm-type">
+                            RECURSIVE
+                        </span>
+
+                        <h3>Fast Exponentiation</h3>
+
+                        <div class="big-complexity">
+                            O(log n)
+                        </div>
+
+                        <p>
+                            Menggunakan Exponentiation by Squaring
+                            dengan pemanggilan rekursif.
+                        </p>
+
+                        <span class="complexity-badge fast">
+                            Logarithmic
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            
+<!-- =====================================
+     BENCHMARK ANALYSIS PAGE
+===================================== -->
+
+<section class="page" id="benchmark">
+
+    <div class="page-heading">
+
+        <span class="eyebrow">
+            PERFORMANCE ANALYSIS
+        </span>
+
+        <h1>Benchmark Analysis</h1>
+
+        <p>
+            Analisis perbandingan waktu eksekusi empat
+            algoritma perpangkatan berdasarkan eksperimen C++.
+        </p>
+
+    </div>
+
+
+    <!-- BENCHMARK CONFIGURATION -->
+
+    <div class="panel">
+
+        <div class="benchmark-toolbar">
+
+            <div>
+                <h3>Benchmark Configuration</h3>
+
+                <p>
+                    Menggunakan data median dari tujuh pengulangan
+                    eksperimen.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="primary-button"
+                id="benchmarkReloadButton"
+            >
+                Muat Ulang Data
+            </button>
+
+        </div>
+
+        <p
+            id="benchmarkStatus"
+            class="benchmark-status"
+        >
+            Menunggu data benchmark...
+        </p>
+
+    </div>
+
+
+    <!-- BENCHMARK CONTENT -->
+
+    <div id="benchmarkContent">
+
+        <div class="panel empty-state">
+
+            <div class="empty-icon">▥</div>
+
+            <h3>Benchmark Visualization</h3>
+
+            <p>
+                Data visualisasi akan dimuat dari
+                hasil_benchmark_median.csv melalui backend C++.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+
+                <span>
+                    Amazon Growth Analyzer ·
+                    Analisis Kompleksitas Algoritma
+                </span>
+
+                <span>
+                    Telkom University
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- NOTIFICATION -->
+    <div class="toast" id="toast"></div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

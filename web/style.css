@@ -1,0 +1,1777 @@
+
+/* =====================================
+   1. GLOBAL CONFIGURATION
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #176b50;
+    --primary-dark: #10513d;
+    --primary-light: #e5f4ed;
+
+    --background: #f5f7fa;
+    --surface: #ffffff;
+
+    --text: #172b24;
+    --muted: #78867f;
+    --border: #e8eee9;
+
+    --blue: #e9f1ff;
+    --purple: #f1edff;
+    --orange: #fff1e6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    font-size: 14px;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =====================================
+   2. MAIN LAYOUT
+===================================== */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =====================================
+   3. SIDEBAR
+===================================== */
+
+.sidebar {
+    width: 255px;
+    background: #102f27;
+    color: white;
+    padding: 27px 18px;
+
+    display: flex;
+    flex-direction: column;
+
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 48px;
+    padding: 0 8px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+
+    border-radius: 12px;
+    background: #3c9874;
+
+    display: grid;
+    place-items: center;
+
+    font-weight: 800;
+    font-size: 16px;
+}
+
+.brand h2 {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.brand span {
+    font-size: 10px;
+    color: #a8c8b7;
+    letter-spacing: 2px;
+}
+
+.menu-label {
+    font-size: 10px;
+    color: #8ba99a;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+
+    padding-left: 12px;
+    margin-bottom: 14px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 13px 14px;
+
+    border: none;
+    border-radius: 9px;
+
+    color: #b9ccc2;
+    background: transparent;
+
+    text-align: left;
+    font-size: 13px;
+
+    transition: 0.2s;
+}
+
+.nav-item span {
+    font-size: 18px;
+    width: 20px;
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+}
+
+.nav-item.active {
+    background: #247b5b;
+    color: white;
+}
+
+
+/* =====================================
+   4. BACKEND STATUS
+===================================== */
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+.system-status {
+    background: rgba(255, 255, 255, 0.07);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    border-radius: 10px;
+    padding: 13px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+
+    background: #e7ad42;
+    border-radius: 50%;
+
+    flex-shrink: 0;
+}
+
+.status-dot.online {
+    background: #4bd49c;
+    box-shadow: 0 0 8px #4bd49c;
+}
+
+.status-dot.offline {
+    background: #ef7777;
+}
+
+.system-status strong {
+    display: block;
+    font-size: 11px;
+}
+
+.system-status small {
+    font-size: 10px;
+    color: #a1b9ac;
+}
+
+
+/* =====================================
+   5. MAIN CONTENT
+===================================== */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+
+    padding: 0 38px 25px;
+}
+
+.topbar {
+    height: 78px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid var(--border);
+
+    margin-bottom: 32px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 12px;
+    margin-right: 7px;
+}
+
+.topbar strong {
+    font-size: 13px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.profile-avatar {
+    width: 37px;
+    height: 37px;
+
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+
+    display: grid;
+    place-items: center;
+
+    font-weight: 800;
+}
+
+
+/* =====================================
+   6. PAGE SYSTEM
+===================================== */
+
+.page {
+    display: none;
+    animation: appear 0.25s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================
+   7. WELCOME SECTION
+===================================== */
+
+.welcome-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 35px;
+    border-radius: 17px;
+
+    background: linear-gradient(
+        115deg,
+        #e1f3e9,
+        #f4f9f5
+    );
+
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: var(--primary);
+
+    letter-spacing: 1.3px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.welcome-section h1 {
+    font-size: clamp(24px, 3vw, 32px);
+
+    margin: 13px 0 10px;
+    letter-spacing: -1px;
+}
+
+.welcome-section p {
+    color: #65766d;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    max-width: 550px;
+}
+
+.welcome-icon {
+    width: 95px;
+    height: 95px;
+
+    border-radius: 25px;
+
+    background: rgba(23, 107, 80, 0.1);
+    color: var(--primary);
+
+    display: grid;
+    place-items: center;
+
+    font-size: 60px;
+    font-weight: 300;
+}
+
+
+/* =====================================
+   8. SECTION HEADINGS
+===================================== */
+
+.section-heading,
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.section-heading p,
+.panel-heading p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+
+/* =====================================
+   9. STATISTICS CARDS
+===================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    padding: 21px;
+}
+
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat-icon {
+    width: 33px;
+    height: 33px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 9px;
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.blue {
+    background: var(--blue);
+    color: #3978ca;
+}
+
+.purple {
+    background: var(--purple);
+    color: #8064d2;
+}
+
+.green {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.orange {
+    background: var(--orange);
+    color: #cf8548;
+}
+
+.stat-card h2 {
+    font-size: 25px;
+
+    margin: 18px 0 8px;
+    letter-spacing: -0.8px;
+}
+
+.stat-card small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+
+/* =====================================
+   10. DASHBOARD PANELS
+===================================== */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.panel {
+    background: white;
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.panel h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.panel-heading {
+    margin-bottom: 22px;
+}
+
+
+/* =====================================
+   11. COMPLEXITY LIST
+===================================== */
+
+.complexity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.complexity-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.complexity-item strong {
+    font-size: 12px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.complexity-item small {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.complexity-badge {
+    font-weight: 700;
+    font-size: 12px;
+
+    padding: 7px 12px;
+    border-radius: 8px;
+}
+
+.naive {
+    background: #fff0e8;
+    color: #ce7444;
+}
+
+.fast {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+
+/* =====================================
+   12. MODEL PARAMETERS
+===================================== */
+
+.parameter-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.parameter-list div {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid var(--border);
+
+    font-size: 12px;
+}
+
+.parameter-list div:last-child {
+    border-bottom: none;
+}
+
+.parameter-list span {
+    color: var(--muted);
+}
+
+.parameter-list strong {
+    font-size: 12px;
+}
+
+
+/* =====================================
+   13. MATHEMATICAL MODEL
+===================================== */
+
+.formula-panel {
+    padding: 27px;
+
+    border-radius: 13px;
+    background: #153c30;
+
+    color: white;
+    margin-bottom: 25px;
+}
+
+.formula-panel .eyebrow {
+    color: #90d9b1;
+}
+
+.formula-panel h3 {
+    margin: 12px 0;
+    font-size: 18px;
+}
+
+.formula {
+    font-size: clamp(22px, 3vw, 30px);
+
+    font-weight: 600;
+
+    margin: 22px 0;
+    letter-spacing: 1px;
+}
+
+.formula-panel p {
+    color: #c0d5c9;
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   14. OTHER PAGE HEADINGS
+===================================== */
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    font-size: 28px;
+    margin: 12px 0 9px;
+}
+
+.page-heading p {
+    color: var(--muted);
+
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   15. INPUTS AND BUTTONS
+===================================== */
+
+.search-area {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+input,
+select {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    background: #fbfcfb;
+
+    outline: none;
+
+    font-size: 12px;
+    color: var(--text);
+}
+
+input:focus,
+select:focus {
+    border-color: #65a88b;
+}
+
+.primary-button {
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: var(--primary);
+    color: white;
+
+    font-weight: 600;
+    font-size: 12px;
+
+    white-space: nowrap;
+
+    transition: 0.2s;
+}
+
+.primary-button:hover:not(:disabled) {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.primary-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* =====================================
+   16. EMPTY STATE
+===================================== */
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.empty-icon {
+    margin: 0 auto 15px;
+
+    width: 55px;
+    height: 55px;
+
+    border-radius: 15px;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    display: grid;
+    place-items: center;
+
+    font-size: 30px;
+}
+
+.empty-state h3 {
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.empty-state p {
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.8;
+
+    max-width: 420px;
+    margin: auto;
+}
+
+
+/* =====================================
+   17. SIMULATION FORM
+===================================== */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 17px;
+    margin-top: 22px;
+}
+
+.form-group {
+    min-width: 0;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 11px;
+    font-weight: 600;
+
+    display: block;
+    margin-bottom: 8px;
+}
+
+.form-hint {
+    display: block;
+
+    margin-top: 7px;
+
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.integration-notice {
+    margin: 20px 0 15px;
+
+    padding: 14px;
+
+    background: #fff8e9;
+    color: #92703e;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   18. ALGORITHM CARDS
+===================================== */
+
+.algorithm-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 18px;
+}
+
+.algorithm-card {
+    background: white;
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    padding: 25px;
+}
+
+.algorithm-card.featured {
+    border-color: #b7ddc9;
+    background: #f9fdf9;
+}
+
+.algorithm-type {
+    font-size: 10px;
+
+    color: var(--muted);
+
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.algorithm-card h3 {
+    font-size: 15px;
+    margin: 15px 0;
+}
+
+.big-complexity {
+    color: var(--primary);
+
+    font-size: 29px;
+    font-weight: 800;
+
+    margin-bottom: 14px;
+}
+
+.algorithm-card p {
+    color: var(--muted);
+
+    line-height: 1.8;
+    font-size: 11px;
+
+    min-height: 60px;
+    margin-bottom: 17px;
+}
+
+
+/* =====================================
+   19. PRODUCT SEARCH RESULTS
+===================================== */
+
+.product-results {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.search-summary {
+    color: var(--muted);
+
+    font-size: 12px;
+    padding: 5px 0;
+}
+
+.product-result-card {
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: 20px;
+
+    transition: 0.2s;
+}
+
+.product-result-card:hover {
+    border-color: #a7cfb8;
+
+    box-shadow: 0 5px 18px rgba(20, 80, 55, 0.06);
+}
+
+.product-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 15px;
+}
+
+.product-identity {
+    min-width: 0;
+}
+
+.product-identity h3 {
+    font-size: 14px;
+    line-height: 1.6;
+
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.product-asin {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.product-status {
+    padding: 7px 11px;
+
+    border-radius: 20px;
+
+    white-space: nowrap;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.product-status.viral {
+    background: #e5f4ed;
+    color: #176b50;
+}
+
+.product-status.not-viral {
+    background: #fff1e7;
+    color: #c47b42;
+}
+
+.product-category {
+    margin-top: 14px;
+
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.product-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 12px;
+
+    margin-top: 20px;
+    padding-top: 17px;
+
+    border-top: 1px solid var(--border);
+}
+
+.product-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.product-metric span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.product-metric strong {
+    font-size: 13px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================
+   20. PROJECTION OUTPUT
+===================================== */
+
+.projection-output {
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+    margin-top: 22px;
+}
+
+.projection-product {
+    padding: 20px;
+
+    background: #f2f8f4;
+
+    border-radius: 10px;
+    border: 1px solid #dfede4;
+}
+
+.projection-product h3 {
+    font-size: 16px;
+
+    line-height: 1.6;
+    margin: 10px 0 5px;
+}
+
+.projection-product p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.projection-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 12px;
+}
+
+.projection-summary .product-metric {
+    padding: 16px;
+
+    background: #f8faf9;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+
+/* =====================================
+   21. PROJECTION ALGORITHM COMPARISON
+===================================== */
+
+.projection-section-title {
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+.projection-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 14px;
+}
+
+.projection-algorithm-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    padding: 20px;
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    background: white;
+}
+
+.projection-algorithm-card.selected-algorithm {
+    border-color: #64a987;
+    background: #f4faf6;
+}
+
+.projection-algorithm-card h4 {
+    font-size: 13px;
+}
+
+.projection-value {
+    font-size: 23px;
+
+    color: var(--primary);
+
+    overflow-wrap: anywhere;
+}
+
+.projection-algorithm-card small {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.selected-label {
+    align-self: flex-start;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    color: var(--primary);
+    background: var(--primary-light);
+
+    border-radius: 5px;
+    padding: 5px 8px;
+}
+
+
+/* =====================================
+   22. MONTHLY PROJECTION TABLE
+===================================== */
+
+.projection-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.projection-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    white-space: nowrap;
+
+    font-size: 11px;
+}
+
+.projection-table th {
+    background: #f1f6f2;
+    color: #315b47;
+
+    font-weight: 700;
+
+    padding: 13px;
+    text-align: right;
+}
+
+.projection-table th:first-child,
+.projection-table td:first-child {
+    text-align: center;
+}
+
+.projection-table td {
+    padding: 11px 13px;
+
+    text-align: right;
+
+    border-top: 1px solid var(--border);
+}
+
+.projection-table tbody tr:hover {
+    background: #f7faf8;
+}
+
+.projection-note {
+    color: var(--muted);
+
+    line-height: 1.7;
+    font-size: 11px;
+}
+
+
+/* =====================================
+   23. PROJECTION CHARTS
+===================================== */
+
+.chart-panel {
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: 22px;
+
+    min-width: 0;
+}
+
+.chart-panel h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.chart-description {
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.7;
+
+    margin-bottom: 15px;
+}
+
+.chart-container {
+    width: 100%;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.chart-container svg {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    min-width: 560px;
+}
+
+.chart-container circle {
+    cursor: crosshair;
+}
+
+.chart-container rect {
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.chart-container rect:hover {
+    opacity: 0.75;
+}
+
+
+/* =====================================
+   24. FOOTER
+===================================== */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    color: var(--muted);
+
+    padding: 25px 0 5px;
+
+    font-size: 10px;
+}
+
+
+/* =====================================
+   25. TOAST NOTIFICATION
+===================================== */
+
+.toast {
+    position: fixed;
+
+    bottom: 25px;
+    right: 25px;
+
+    background: #163a2d;
+    color: white;
+
+    padding: 14px 18px;
+
+    border-radius: 9px;
+
+    font-size: 12px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+
+    opacity: 0;
+    transform: translateY(15px);
+
+    transition: 0.25s;
+
+    pointer-events: none;
+    z-index: 100;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =====================================
+   26. RESPONSIVE TABLET
+===================================== */
+
+@media (max-width: 1050px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =====================================
+   27. RESPONSIVE MOBILE
+===================================== */
+
+@media (max-width: 750px) {
+
+    .sidebar {
+        width: 70px;
+        padding: 20px 10px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .brand > div:last-child,
+    .menu-label,
+    .nav-item:not(.active) {
+        display: none;
+    }
+
+    .nav-item {
+        justify-content: center;
+        padding: 12px;
+        font-size: 0;
+    }
+
+    .nav-item span {
+        font-size: 19px;
+    }
+
+    .system-status {
+        justify-content: center;
+        padding: 10px;
+    }
+
+    .system-status div {
+        display: none;
+    }
+
+    .main-content {
+        padding: 0 18px 20px;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-icon {
+        display: none;
+    }
+
+}
+
+
+/* =====================================
+   28. RESPONSIVE SMALL SCREENS
+===================================== */
+
+@media (max-width: 600px) {
+
+    .product-card-heading {
+        flex-direction: column;
+    }
+
+    .product-metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projection-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projection-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-panel {
+        padding: 14px;
+    }
+
+    .chart-container svg {
+        min-width: 520px;
+    }
+
+}
+
+
+/* =====================================
+   29. RESPONSIVE PHONE
+===================================== */
+
+@media (max-width: 520px) {
+
+    .stats-grid,
+    .algorithm-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .search-area {
+        flex-direction: column;
+    }
+
+    .topbar {
+        margin-bottom: 20px;
+    }
+
+    .stat-card h2 {
+        font-size: 22px;
+    }
+
+    .footer {
+        flex-direction: column;
+    }
+
+}
+
+/* =========================================
+   AMAZON GROWTH ANALYZER
+   BENCHMARK PAGE - LAYOUT IMPROVEMENT
+========================================= */
+
+/* Area utama benchmark */
+
+#benchmark {
+    width: 100%;
+}
+
+#benchmarkContent {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 22px;
+}
+
+/* =========================================
+   BENCHMARK CONFIGURATION
+========================================= */
+
+#benchmark .benchmark-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+#benchmark .benchmark-toolbar h3 {
+    margin-bottom: 7px;
+    font-size: 16px;
+}
+
+#benchmark .benchmark-toolbar p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#benchmark .benchmark-status {
+    display: block;
+    width: 100%;
+    padding: 13px 16px;
+    margin-top: 18px;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#benchmark .benchmark-status.success {
+    background: #e6f5ec;
+    color: #176b50;
+}
+
+#benchmark .benchmark-status.loading {
+    background: #fff6e7;
+    color: #926b36;
+}
+
+#benchmark .benchmark-status.error {
+    background: #fff0ed;
+    color: #bd5145;
+}
+
+/* =========================================
+   SUMMARY CARDS
+========================================= */
+
+#benchmark .benchmark-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+#benchmark .benchmark-stat-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 11px;
+
+    min-width: 0;
+    min-height: 125px;
+
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: 21px;
+
+    transition: border-color 0.2s;
+}
+
+#benchmark .benchmark-stat-card:hover {
+    border-color: #b9d7c5;
+}
+
+#benchmark .benchmark-stat-card span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#benchmark .benchmark-stat-card strong {
+    color: var(--primary);
+    font-size: clamp(19px, 2vw, 25px);
+    font-weight: 800;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+#benchmark .benchmark-stat-card small {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   SPEEDUP SUMMARY
+========================================= */
+
+#benchmark .benchmark-section-heading {
+    width: 100%;
+    margin-top: 8px;
+}
+
+#benchmark .benchmark-section-heading h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+#benchmark .benchmark-section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#benchmark .benchmark-speedup-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+#benchmark .benchmark-speedup-grid .benchmark-stat-card {
+    min-height: 145px;
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #f3faf6
+    );
+    border-color: #dcebe1;
+}
+
+#benchmark .benchmark-speedup-grid .benchmark-stat-card strong {
+    font-size: clamp(25px, 3vw, 34px);
+}
+
+/* =========================================
+   BENCHMARK CHART PANELS
+========================================= */
+
+#benchmark .benchmark-chart-panel {
+    width: 100%;
+    min-width: 0;
+
+    padding: 25px;
+
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    box-shadow: 0 2px 8px rgba(20, 60, 40, 0.025);
+}
+
+#benchmark .benchmark-chart-panel h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+#benchmark .benchmark-chart-panel
+.chart-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+/* Area grafik */
+
+#benchmark .benchmark-chart-container {
+    width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+#benchmark .benchmark-chart-container svg {
+    display: block;
+    width: 100%;
+    min-width: 650px;
+    height: auto;
+}
+
+/* =========================================
+   CHART LEGEND
+========================================= */
+
+#benchmark .benchmark-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    padding-top: 18px;
+    margin-top: 12px;
+
+    border-top: 1px solid var(--border);
+}
+
+#benchmark .benchmark-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #53645a;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#benchmark .benchmark-legend-swatch {
+    display: inline-block;
+
+    width: 11px;
+    height: 11px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+}
+
+/* =========================================
+   DETAILED BENCHMARK TABLE
+========================================= */
+
+#benchmark .benchmark-table-title {
+    font-size: 17px;
+    margin-top: 8px;
+    margin-bottom: -8px;
+}
+
+#benchmark .benchmark-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+#benchmark .benchmark-table {
+    width: 100%;
+    min-width: 900px;
+
+    border-collapse: collapse;
+    white-space: nowrap;
+
+    font-size: 11px;
+}
+
+#benchmark .benchmark-table thead {
+    background: #eef6f0;
+}
+
+#benchmark .benchmark-table th {
+    padding: 16px 14px;
+
+    color: #315b47;
+    font-size: 11px;
+    font-weight: 700;
+
+    text-align: right;
+    border-bottom: 1px solid #dce9df;
+}
+
+#benchmark .benchmark-table th:first-child {
+    text-align: center;
+}
+
+#benchmark .benchmark-table td {
+    padding: 15px 14px;
+
+    color: #42554a;
+    font-size: 11px;
+
+    text-align: right;
+    border-bottom: 1px solid #edf1ee;
+}
+
+#benchmark .benchmark-table td:first-child {
+    text-align: center;
+    font-weight: 600;
+}
+
+#benchmark .benchmark-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#benchmark .benchmark-table tbody tr:nth-child(even) {
+    background: #fafcfb;
+}
+
+#benchmark .benchmark-table tbody tr:hover {
+    background: #f0f7f2;
+}
+
+#benchmark .benchmark-table .benchmark-speedup-cell {
+    color: var(--primary) !important;
+    font-weight: 700;
+}
+
+/* =========================================
+   ANALYSIS NOTE
+========================================= */
+
+#benchmark .benchmark-note {
+    width: 100%;
+
+    padding: 22px;
+
+    background: #eef7f1;
+    border: 1px solid #dcece1;
+    border-left: 4px solid var(--primary);
+
+    border-radius: 10px;
+}
+
+#benchmark .benchmark-note strong {
+    display: block;
+
+    color: var(--primary);
+    font-size: 13px;
+
+    margin-bottom: 10px;
+}
+
+#benchmark .benchmark-note p {
+    color: #586a5e;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 1050px) {
+
+    #benchmark .benchmark-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    #benchmark .benchmark-summary-grid,
+    #benchmark .benchmark-speedup-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #benchmark .benchmark-chart-panel {
+        padding: 16px;
+    }
+
+    #benchmark .benchmark-toolbar {
+        align-items: flex-start;
+    }
+
+    #benchmark .benchmark-chart-container svg {
+        min-width: 600px;
+    }
+
+    #benchmark .benchmark-legend {
+        gap: 12px;
+    }
+
+}
