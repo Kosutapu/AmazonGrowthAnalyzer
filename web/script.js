@@ -19,6 +19,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const toast =
         document.getElementById("toast");
 
+    // MOBILE NAVIGATION ELEMENTS
+    const sidebar =
+        document.getElementById("sidebar");
+
+    const sidebarOverlay =
+        document.getElementById("sidebarOverlay");
+
+    const mobileMenuToggle =
+        document.getElementById("mobileMenuToggle");
+
+    const mobileMenuClose =
+        document.getElementById("mobileMenuClose");
+
     const numberFormat = new Intl.NumberFormat("id-ID");
 
     const decimalFormat = new Intl.NumberFormat("id-ID", {
@@ -128,6 +141,110 @@ document.addEventListener("DOMContentLoaded", function () {
     // 3. NAVIGASI WEBSITE
     // =====================================
 
+    // =====================================
+    // MOBILE SIDEBAR CONTROLS
+    // =====================================
+
+    function openMobileMenu() {
+
+        if (!sidebar) return;
+
+        sidebar.classList.add("is-open");
+
+        if (sidebarOverlay) {
+            sidebarOverlay.classList.add("is-visible");
+        }
+
+        document.body.classList.add("mobile-menu-open");
+
+        if (mobileMenuToggle) {
+            mobileMenuToggle.setAttribute(
+                "aria-expanded",
+                "true"
+            );
+        }
+    }
+
+
+    function closeMobileMenu() {
+
+        if (sidebar) {
+            sidebar.classList.remove("is-open");
+        }
+
+        if (sidebarOverlay) {
+            sidebarOverlay.classList.remove("is-visible");
+        }
+
+        document.body.classList.remove("mobile-menu-open");
+
+        if (mobileMenuToggle) {
+            mobileMenuToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+        }
+    }
+
+
+    // Tombol hamburger
+    if (mobileMenuToggle) {
+
+        mobileMenuToggle.addEventListener(
+            "click",
+            function () {
+
+                if (
+                    sidebar &&
+                    sidebar.classList.contains("is-open")
+                ) {
+                    closeMobileMenu();
+                } else {
+                    openMobileMenu();
+                }
+
+            }
+        );
+
+    }
+
+
+    // Tombol X
+    if (mobileMenuClose) {
+
+        mobileMenuClose.addEventListener(
+            "click",
+            closeMobileMenu
+        );
+
+    }
+
+
+    // Klik area luar sidebar
+    if (sidebarOverlay) {
+
+        sidebarOverlay.addEventListener(
+            "click",
+            closeMobileMenu
+        );
+
+    }
+
+
+    // Tombol Escape
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (event.key === "Escape") {
+                closeMobileMenu();
+            }
+
+        }
+    );
+
+
+    // Navigasi halaman
     navItems.forEach(function (item) {
 
         item.addEventListener("click", function () {
@@ -162,6 +279,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 }
             }
+
+            // Tutup drawer setelah halaman dipilih
+            closeMobileMenu();
 
             // Memuat benchmark saat menu dibuka
             if (targetPage === "benchmark") {

@@ -1775,3 +1775,1160 @@ select:focus {
     }
 
 }
+
+/* ==================================================
+   AMAZON GROWTH ANALYZER
+   MOBILE PORTRAIT UI + COLLAPSIBLE SIDEBAR
+================================================== */
+
+/* Default: elemen khusus mobile disembunyikan */
+.mobile-menu-toggle,
+.mobile-menu-close,
+.mobile-brand,
+.sidebar-overlay {
+    display: none;
+}
+
+
+/* ==================================================
+   MOBILE LAYOUT
+================================================== */
+
+@media screen and (max-width: 760px) {
+
+    html,
+    body {
+        width: 100%;
+        min-height: 100%;
+        overflow-x: hidden;
+    }
+
+    body {
+        font-size: 13px;
+    }
+
+    body.mobile-menu-open {
+        overflow: hidden;
+    }
+
+    .app-layout {
+        display: block;
+        width: 100%;
+        min-height: 100vh;
+    }
+
+
+    /* ==============================================
+       SIDEBAR DRAWER
+    ============================================== */
+
+    .sidebar {
+        position: fixed;
+
+        top: 0;
+        left: 0;
+        bottom: 0;
+
+        width: min(86vw, 320px);
+        height: 100vh;
+        height: 100dvh;
+
+        z-index: 1001;
+
+        display: flex;
+        flex-direction: column;
+
+        overflow-y: auto;
+        overscroll-behavior: contain;
+
+        padding: 28px 18px
+            max(22px, env(safe-area-inset-bottom));
+
+        background: #102f27;
+
+        box-shadow:
+            10px 0 35px rgba(0, 0, 0, 0.15);
+
+        transform: translateX(-105%);
+        transition: transform 0.28s ease;
+    }
+
+    .sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    .brand {
+        margin-bottom: 32px;
+        padding-right: 45px;
+    }
+
+    .menu-label {
+        margin-bottom: 13px;
+    }
+
+    .navigation {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .nav-item,
+    .nav-item:not(.active) {
+        display: flex !important;
+
+        width: 100%;
+        min-height: 49px;
+
+        flex-direction: row;
+        align-items: center;
+
+        padding: 13px 14px;
+
+        font-size: 13px;
+        text-align: left;
+    }
+
+    .nav-item span {
+        display: inline-block;
+        width: 21px;
+        flex-shrink: 0;
+        font-size: 18px;
+    }
+
+    .sidebar-bottom {
+        display: block;
+        margin-top: auto;
+        padding-top: 25px;
+    }
+
+
+    /* CLOSE BUTTON */
+
+    .mobile-menu-close {
+        display: grid;
+        place-items: center;
+
+        position: absolute;
+        top: 18px;
+        right: 15px;
+
+        width: 36px;
+        height: 36px;
+
+        border: 1px solid rgba(255,255,255,0.18);
+        border-radius: 9px;
+
+        background: rgba(255,255,255,0.08);
+        color: white;
+
+        font-size: 25px;
+        line-height: 1;
+    }
+
+
+    /* OVERLAY */
+
+    .sidebar-overlay {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+
+        z-index: 1000;
+
+        background: rgba(8, 22, 17, 0.48);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity 0.28s ease,
+            visibility 0.28s ease;
+    }
+
+    .sidebar-overlay.is-visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+
+    /* ==============================================
+       TOPBAR MOBILE
+    ============================================== */
+
+    .topbar {
+        height: 68px;
+        min-height: 68px;
+
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+        gap: 13px;
+
+        margin-bottom: 22px;
+    }
+
+    .mobile-menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 42px;
+        height: 42px;
+
+        flex-shrink: 0;
+
+        border: 1px solid var(--border);
+        border-radius: 11px;
+
+        background: white;
+        color: var(--primary-dark);
+
+        font-size: 23px;
+        line-height: 1;
+    }
+
+    .mobile-menu-toggle:active {
+        background: var(--primary-light);
+    }
+
+    .topbar-context {
+        display: none;
+    }
+
+    .mobile-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .mobile-brand .brand-icon {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+    }
+
+    .mobile-brand strong {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .mobile-brand small {
+        display: block;
+        margin-top: 2px;
+
+        color: var(--muted);
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .topbar-right {
+        display: none;
+    }
+
+
+    /* ==============================================
+       MAIN CONTENT
+    ============================================== */
+
+    .main-content {
+        display: block;
+
+        width: 100%;
+        min-width: 0;
+
+        padding: 0 15px 30px;
+        margin: 0;
+    }
+
+    .page {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .page-heading {
+        margin-bottom: 20px;
+    }
+
+    .page-heading h1 {
+        font-size: 25px;
+        line-height: 1.3;
+        margin: 8px 0;
+        overflow-wrap: anywhere;
+    }
+
+    .page-heading p {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+
+    /* ==============================================
+       DASHBOARD HERO
+    ============================================== */
+
+    .welcome-section {
+        display: block;
+
+        padding: 23px 19px;
+        margin-bottom: 25px;
+
+        border-radius: 14px;
+    }
+
+    .welcome-section h1 {
+        font-size: 27px;
+        line-height: 1.25;
+        margin: 12px 0;
+    }
+
+    .welcome-section p {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .welcome-icon {
+        display: none;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+
+    /* ==============================================
+       ALL MAIN CARDS: VERTICAL
+    ============================================== */
+
+    .stats-grid,
+    .content-grid,
+    .algorithm-grid,
+    .form-grid,
+    .projection-grid,
+    .projection-summary,
+    #benchmark .benchmark-summary-grid,
+    #benchmark .benchmark-speedup-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+        width: 100%;
+    }
+
+    .stat-card {
+        width: 100%;
+        padding: 19px;
+        border-radius: 13px;
+    }
+
+    .stat-card h2 {
+        font-size: 25px;
+        margin: 15px 0 8px;
+    }
+
+    .section-heading {
+        display: block;
+        margin-bottom: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 17px;
+    }
+
+    .section-heading p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .content-grid {
+        margin-bottom: 17px;
+    }
+
+
+    /* ==============================================
+       PANELS AND CARDS
+    ============================================== */
+
+    .panel,
+    .chart-panel,
+    .algorithm-card,
+    #benchmark .benchmark-chart-panel {
+        width: 100%;
+        min-width: 0;
+
+        padding: 18px;
+
+        margin-bottom: 16px;
+
+        border-radius: 12px;
+    }
+
+    .panel h3,
+    .chart-panel h3 {
+        font-size: 15px;
+    }
+
+    .algorithm-card {
+        padding: 19px;
+    }
+
+    .algorithm-card p {
+        min-height: auto;
+        line-height: 1.7;
+    }
+
+
+    /* ==============================================
+       PRODUCTS
+    ============================================== */
+
+    .product-results {
+        width: 100%;
+        gap: 12px;
+    }
+
+    .product-result-card {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .product-card-heading {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .product-identity {
+        width: 100%;
+    }
+
+    .product-identity h3 {
+        font-size: 13px;
+    }
+
+    .product-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+
+    /* ==============================================
+       SALES PROJECTION
+    ============================================== */
+
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 17px;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .projection-product {
+        padding: 17px;
+    }
+
+    .projection-product h3 {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .projection-algorithm-card {
+        padding: 18px;
+    }
+
+
+    /* ==============================================
+       CHARTS
+       Scroll only inside chart area.
+    ============================================== */
+
+    .chart-container,
+    #benchmark .benchmark-chart-container {
+        display: block;
+
+        width: 100%;
+        max-width: 100%;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .chart-container svg {
+        min-width: 560px;
+        max-width: none;
+    }
+
+    #benchmark .benchmark-chart-container svg {
+        min-width: 600px;
+        max-width: none;
+    }
+
+    .chart-panel,
+    #benchmark .benchmark-chart-panel {
+        overflow: hidden;
+    }
+
+
+    /* ==============================================
+       TABLES
+       Scroll only inside the table area.
+    ============================================== */
+
+    .projection-table-wrapper,
+    #benchmark .benchmark-table-wrapper {
+        display: block;
+
+        width: 100%;
+        max-width: 100%;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .projection-table {
+        min-width: 650px;
+    }
+
+    #benchmark .benchmark-table {
+        min-width: 900px;
+    }
+
+    #benchmark .benchmark-toolbar {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 13px;
+    }
+
+    #benchmark .benchmark-toolbar button {
+        width: 100%;
+    }
+
+    #benchmark .benchmark-stat-card {
+        min-height: 105px;
+        padding: 18px;
+    }
+
+    #benchmark .benchmark-chart-panel {
+        padding: 15px;
+    }
+
+    #benchmark .benchmark-legend {
+        gap: 12px;
+    }
+
+    #benchmark .benchmark-note {
+        padding: 17px;
+    }
+
+
+    /* ==============================================
+       FOOTER
+    ============================================== */
+
+    .footer {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 7px;
+
+        padding: 24px 0 12px;
+
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+
+    /* ==============================================
+       PREVENT HORIZONTAL OVERFLOW
+    ============================================== */
+
+    .stat-card,
+    .panel,
+    .chart-panel,
+    .algorithm-card,
+    .projection-algorithm-card,
+    .product-result-card {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    input,
+    select,
+    button {
+        max-width: 100%;
+    }
+}
+
+
+/* ==================================================
+   EXTRA SMALL MOBILE
+================================================== */
+
+@media screen and (max-width: 380px) {
+
+    .main-content {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .mobile-brand strong {
+        font-size: 12px;
+    }
+
+    .welcome-section {
+        padding: 19px 16px;
+    }
+
+    .welcome-section h1 {
+        font-size: 24px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .panel,
+    .chart-panel {
+        padding: 14px;
+    }
+
+    .product-metrics {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==================================================
+   FINAL MOBILE UI FIX
+   AMAZON GROWTH ANALYZER
+   ================================================== */
+
+/* Sembunyikan komponen khusus HP pada desktop */
+
+.mobile-menu-toggle,
+.mobile-menu-close,
+.mobile-brand,
+.sidebar-overlay {
+    display: none;
+}
+
+
+/* ==================================================
+   MOBILE PORTRAIT LAYOUT
+   ================================================== */
+
+@media screen and (max-width: 760px) {
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    body.mobile-menu-open {
+        overflow: hidden;
+    }
+
+    .app-layout {
+        display: block;
+        width: 100%;
+        min-height: 100vh;
+    }
+
+
+    /* SIDEBAR DRAWER */
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+
+        width: min(86vw, 320px);
+        height: 100vh;
+        height: 100dvh;
+
+        z-index: 1001;
+
+        display: flex;
+        flex-direction: column;
+
+        overflow-y: auto;
+        overscroll-behavior: contain;
+
+        padding: 28px 18px
+            max(22px, env(safe-area-inset-bottom));
+
+        background: #102f27;
+
+        box-shadow:
+            10px 0 35px rgba(0, 0, 0, 0.15);
+
+        transform: translateX(-105%);
+        transition: transform 0.28s ease;
+    }
+
+    .sidebar.is-open {
+        transform: translateX(0);
+    }
+
+
+    /* KEMBALIKAN BRAND DAN LABEL MENU */
+
+    .sidebar .brand {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+        gap: 12px;
+        margin-bottom: 35px;
+        padding: 0 45px 0 8px;
+    }
+
+    .sidebar .brand > div:last-child {
+        display: block !important;
+    }
+
+    .sidebar .menu-label {
+        display: block !important;
+
+        margin-bottom: 14px;
+        padding-left: 12px;
+    }
+
+
+    /* NAVIGATION */
+
+    .sidebar .navigation {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .sidebar .nav-item,
+    .sidebar .nav-item:not(.active) {
+        display: flex !important;
+
+        flex-direction: row;
+        align-items: center;
+
+        width: 100%;
+        min-height: 49px;
+
+        padding: 13px 14px;
+
+        font-size: 13px;
+        text-align: left;
+    }
+
+    .sidebar .nav-item span {
+        display: inline-block;
+
+        width: 21px;
+        flex-shrink: 0;
+
+        font-size: 18px;
+    }
+
+
+    /* BACKEND STATUS */
+
+    .sidebar .sidebar-bottom {
+        display: block;
+        margin-top: auto;
+        padding-top: 25px;
+    }
+
+    .sidebar .system-status {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .sidebar .system-status div {
+        display: block !important;
+    }
+
+
+    /* CLOSE BUTTON */
+
+    .mobile-menu-close {
+        display: grid;
+        place-items: center;
+
+        position: absolute;
+        top: 18px;
+        right: 15px;
+
+        width: 36px;
+        height: 36px;
+
+        border: 1px solid rgba(255,255,255,0.18);
+        border-radius: 9px;
+
+        background: rgba(255,255,255,0.08);
+        color: white;
+
+        font-size: 25px;
+        line-height: 1;
+    }
+
+
+    /* OVERLAY */
+
+    .sidebar-overlay {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+
+        z-index: 1000;
+
+        background: rgba(8, 22, 17, 0.48);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity 0.28s ease,
+            visibility 0.28s ease;
+    }
+
+    .sidebar-overlay.is-visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+
+    /* TOPBAR */
+
+    .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+        height: 68px;
+        min-height: 68px;
+
+        gap: 13px;
+        margin-bottom: 22px;
+    }
+
+    .mobile-menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+
+        border: 1px solid var(--border);
+        border-radius: 11px;
+
+        background: white;
+        color: var(--primary-dark);
+
+        font-size: 23px;
+        line-height: 1;
+    }
+
+    .mobile-menu-toggle:active {
+        background: var(--primary-light);
+    }
+
+    .topbar-context {
+        display: none;
+    }
+
+    .mobile-brand {
+        display: flex;
+        align-items: center;
+
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .mobile-brand .brand-icon {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+    }
+
+    .mobile-brand strong {
+        display: block;
+        font-size: 13px;
+    }
+
+    .mobile-brand small {
+        display: block;
+
+        margin-top: 2px;
+
+        color: var(--muted);
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .topbar-right {
+        display: none;
+    }
+
+
+    /* MAIN CONTENT */
+
+    .main-content {
+        display: block;
+
+        width: 100%;
+        min-width: 0;
+
+        padding: 0 15px 30px;
+        margin: 0;
+    }
+
+    .page {
+        width: 100%;
+        min-width: 0;
+    }
+
+
+    /* DASHBOARD HERO */
+
+    .welcome-section {
+        display: block;
+
+        padding: 23px 19px;
+        margin-bottom: 25px;
+
+        border-radius: 14px;
+    }
+
+    .welcome-section h1 {
+        font-size: 27px;
+        line-height: 1.3;
+    }
+
+    .welcome-section p {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .welcome-icon {
+        display: none;
+    }
+
+
+    /* SEMUA GRID MENJADI VERTIKAL */
+
+    .stats-grid,
+    .content-grid,
+    .algorithm-grid,
+    .form-grid,
+    .projection-grid,
+    .projection-summary,
+    #benchmark .benchmark-summary-grid,
+    #benchmark .benchmark-speedup-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 13px;
+        width: 100%;
+    }
+
+
+    /* CARDS */
+
+    .stat-card,
+    .panel,
+    .algorithm-card,
+    .projection-algorithm-card,
+    .product-result-card,
+    .chart-panel,
+    #benchmark .benchmark-chart-panel {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .stat-card {
+        padding: 19px;
+    }
+
+    .panel,
+    .chart-panel,
+    .algorithm-card,
+    #benchmark .benchmark-chart-panel {
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+
+    /* PRODUCT RESULTS */
+
+    .product-card-heading {
+        flex-wrap: wrap;
+    }
+
+    .product-identity {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .product-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+
+    /* SIMULATION FORM */
+
+    .form-group,
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        min-width: 0;
+    }
+
+
+    /* CHARTS - SCROLL DI DALAM PANEL */
+
+    .chart-container,
+    #benchmark .benchmark-chart-container {
+        width: 100%;
+        max-width: 100%;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .chart-container svg {
+        width: 100%;
+        min-width: 560px;
+        max-width: none;
+    }
+
+    #benchmark .benchmark-chart-container svg {
+        width: 100%;
+        min-width: 600px;
+        max-width: none;
+    }
+
+
+    /* TABLES - SCROLL DI DALAM PANEL */
+
+    .projection-table-wrapper,
+    #benchmark .benchmark-table-wrapper {
+        width: 100%;
+        max-width: 100%;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .projection-table {
+        min-width: 650px;
+    }
+
+    #benchmark .benchmark-table {
+        min-width: 900px;
+    }
+
+
+    /* BENCHMARK */
+
+    #benchmark .benchmark-toolbar {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 13px;
+    }
+
+    #benchmark .benchmark-toolbar button {
+        width: 100%;
+    }
+
+    #benchmark .benchmark-legend {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+
+    /* FOOTER */
+
+    .footer {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 7px;
+        padding: 24px 0 12px;
+
+        line-height: 1.6;
+    }
+
+}
+
+
+/* ==================================================
+   SMALL PHONE
+   ================================================== */
+
+@media screen and (max-width: 380px) {
+
+    .main-content {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .mobile-brand strong {
+        font-size: 12px;
+    }
+
+    .welcome-section {
+        padding: 19px 16px;
+    }
+
+    .welcome-section h1 {
+        font-size: 24px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .panel,
+    .chart-panel {
+        padding: 14px;
+    }
+
+    .product-metrics {
+        grid-template-columns: 1fr;
+    }
+
+}
